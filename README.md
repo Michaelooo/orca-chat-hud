@@ -4,7 +4,7 @@
 [![Orca](https://img.shields.io/badge/Orca-%E2%89%A51.4.300-blue)](https://github.com/stablyai/orca)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](./package.json)
 
-[简体中文 README](./README.zh-CN.md)
+[简体中文](./README.zh-CN.md)
 
 Orca chat mode has a great context ring in the composer, but it does not show **time to first token (TTFT)**, **output tokens per second (TPS)**, or **prompt cache hit rate**.
 

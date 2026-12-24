@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Orca](https://img.shields.io/badge/Orca-%E2%89%A51.4.300-blue)](https://github.com/stablyai/orca)
 
-[English README](./README.md)
+[English](./README.md)
 
 给 [Orca](https://github.com/stablyai/orca) 聊天模式补上最实用的实时调试指标：**首字延迟（TTFT）**、**生成速度（tok/s）** 和 **Prompt 缓存命中率**。只在底部状态栏显示 2–3 个小胶囊，严格跟随你当前正在看的聊天标签。
 
