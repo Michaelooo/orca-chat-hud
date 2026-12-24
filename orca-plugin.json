@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "chat-hud",
   "name": "Chat HUD",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-hook status-bar HUD for Orca chats: TTFT, live & exact tok/s, and cache metrics. Precise adapters for Claude, Codex, Antigravity, Kimi Code, Grok Build, DSH, Gemini CLI + generic fallback.",
   "license": "MIT",
   "engines": {
@@ -70,5 +70,17 @@
       }
     ]
   },
-  "repository": "https://github.com/Michaelooo/orca-chat-hud"
+  "repository": "https://github.com/Michaelooo/orca-chat-hud",
+  "cover": {
+    "path": "assets/cover.jpg",
+    "alt": "Chat HUD: three minimal status-bar pills for TTFT, output speed and prompt cache on a dark IDE status bar"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-cards.jpg",
+      "alt": "Overview of the three Chat HUD pills: TTFT latency, tok/s speed and switchable cache metrics",
+      "caption": "Three lightweight status-bar pills — hover for details, click to cycle views",
+      "theme": "light"
+    }
+  ]
 }

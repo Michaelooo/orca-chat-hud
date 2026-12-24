@@ -1,6 +1,6 @@
 {
   "name": "orca-chat-hud",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-hook, zero-permission status-bar HUD for Orca chats: TTFT, live & exact tok/s, and prompt cache metrics. Supports Claude Code, Codex, Antigravity, Kimi Code, Grok Build, DSH, Gemini CLI plus a generic fallback.",
   "author": "Michaelooo",
   "homepage": "https://github.com/Michaelooo/orca-chat-hud",

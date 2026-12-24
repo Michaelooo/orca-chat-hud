@@ -93,6 +93,10 @@ Hovering over any pill shows a single-line summary with everything: agent type &
 
 ---
 
+## Support scope (please read)
+
+**Only the 7 agents in the precise-adapter table below are under committed support.** For any other Orca chat tab, Chat HUD provides a best-effort generic estimate (live character-rate speed and Orca turn TTFT, hiding the cache pill) as a convenience — this generic fallback is not a maintenance guarantee for every agent. Issues requesting new precise adapters are welcome, but are evaluated on maintainer bandwidth.
+
 ## Supported agents (two-layer architecture)
 
 **Strictly follows the focused chat tab** (active Orca window → active workspace → snapshot `activeTabId`). Switch tabs and it updates within ~1s. When you switch to a non-chat tab (terminal, file, browser, etc.), the pills **hide automatically** rather than showing numbers from some other session in the same workspace (unless you explicitly locked a target session).
