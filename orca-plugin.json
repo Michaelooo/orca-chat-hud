@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "chat-hud",
   "name": "Chat HUD",
-  "version": "1.0.1",
-  "description": "Zero-hook status-bar HUD for Orca chats: TTFT, live & exact tok/s, and cache metrics. Precise adapters for Claude, Codex, Antigravity, Kimi Code, Grok Build, DSH, Gemini CLI + generic fallback.",
+  "version": "1.1.0",
+  "description": "Zero-hook status-bar HUD for Orca chats: TTFT, live & exact tok/s, and cache metrics. Precise adapters for Claude, Codex, Antigravity, Kimi Code, Grok Build, DSH, Gemini CLI, OpenCode, pi/OMP + generic fallback.",
   "license": "MIT",
   "engines": {
     "orca": ">=1.4.300"

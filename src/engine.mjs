@@ -8,6 +8,7 @@ import {
   StreamRateSampler, measureTurnStreamChars, estimateCharsPerToken,
 } from './agent-trackers.mjs';
 import { createDshSource, createGeminiSource, buildGenericSummary } from './extra-trackers.mjs';
+import { createOpenCodeSource, createPiLikeSource } from './more-trackers.mjs';
 import { SessionLocator, isSupportedAgent, isPreciseAgent } from './locator.mjs';
 
 export class HudEngine {
@@ -19,6 +20,13 @@ export class HudEngine {
   #buildSource(agentType, providerId, worktreePathHint) {
     if (agentType === 'dsh') return createDshSource(providerId);
     if (agentType === 'gemini') return createGeminiSource(providerId);
+    if (agentType === 'opencode' || agentType === 'opencode2' || agentType === 'opencode-go') {
+      return createOpenCodeSource(providerId, agentType);
+    }
+    if (agentType === 'omp' || agentType === 'pi') {
+      const s = createPiLikeSource(providerId, agentType);
+      return s;
+    }
 
     let tracker, jsonlPath;
     if (agentType === 'claude') {

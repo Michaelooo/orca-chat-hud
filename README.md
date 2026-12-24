@@ -35,7 +35,7 @@ https://github.com/Michaelooo/orca-chat-hud
 Or run via the Orca CLI:
 
 ```bash
-orca plugin install https://github.com/Michaelooo/orca-chat-hud
+orca plugin install https://github.com/Michaelooo/orca-chat-hud#v1.1.0
 ```
 
 After the initial approval prompt, the three pills appear on the bottom-left of Orca's status bar whenever you are in a supported chat tab. Updates arrive through **Settings → Plugins** or `orca plugin update`.
@@ -95,7 +95,7 @@ Hovering over any pill shows a single-line summary with everything: agent type &
 
 ## Support scope (please read)
 
-**Only the 7 agents in the precise-adapter table below are under committed support.** For any other Orca chat tab, Chat HUD provides a best-effort generic estimate (live character-rate speed and Orca turn TTFT, hiding the cache pill) as a convenience — this generic fallback is not a maintenance guarantee for every agent. Issues requesting new precise adapters are welcome, but are evaluated on maintainer bandwidth.
+**Only the 9 tool families (12 Orca agent keys) in the precise-adapter table below are under committed support.** For any other Orca chat tab, Chat HUD provides a best-effort generic estimate (live character-rate speed and Orca turn TTFT, hiding the cache pill) as a convenience — this generic fallback is not a maintenance guarantee for every agent. Issues requesting new precise adapters are welcome, but are evaluated on maintainer bandwidth.
 
 ## Supported agents (two-layer architecture)
 
@@ -105,7 +105,7 @@ Hovering over any pill shows a single-line summary with everything: agent type &
 
 Works for **any** chat tab (`type === 'agent-session'`): shows `TTFT` and live streaming `≈tok/s`. When there is no precise local token log for that agent, the **`cache` pill hides itself automatically** instead of fabricating numbers.
 
-### Layer 2 — Precise local-log adapters (7 agents)
+### Layer 2 — Precise local-log adapters (9 tool families / 12 Orca keys)
 
 | Agent (`agent` key) | Local source read | TPS measurement | Cache hit-rate formula |
 |---|---|---|---|
@@ -116,6 +116,8 @@ Works for **any** chat tab (`type === 'agent-session'`): shows `TTFT` and live s
 | Grok Build (`grok`) | `~/.grok/sessions/*/<id>/updates.jsonl` | `turn_completed` pure `apiDurationMs` (excludes tools) | `cachedReadTokens / inputTokens` |
 | DSH / DeepSeek Harness (`dsh`) | `~/.dsh/sessions/**/session.v*.jsonl[.zstd]` (honors `DSH_HOME`, `DSH_SESSIONS_DIR`) | `step/start` to `assistant/message` (excludes inter-step tool runs) | `cacheRead / (inputTokens+cacheRead+cacheWrite)` |
 | Gemini CLI (`gemini`) | `~/.gemini/tmp/*/chats/session-*.{json,jsonl}` (indexed by internal `sessionId`) | Adjacent message timestamps (filters >3 min gaps) | `cached / input` (`output` includes `thoughts`) |
+| OpenCode (`opencode`, `opencode2`, `opencode-go`) | OpenCode SQLite DB (`~/.local/share/opencode/opencode*.db` or `$XDG_DATA_HOME/opencode`), read-only via built-in `node:sqlite` scoped by `session_id` | `time.created` to `time.completed` per assistant message | `cache.read / (input+cache.read+cache.write)` (`output` includes `reasoning`) |
+| pi / OMP (`omp`, `pi`) | `~/.omp/agent/sessions/**/*.jsonl` and `~/.pi/agent/sessions/**/*.jsonl` | `message.timestamp` (call start) to entry flush timestamp | `cacheRead / (input+cacheRead+cacheWrite)` |
 
 Notes on specific sources:
 - **DSH multi-frame zstd**: decompressed using Node's built-in `zlib` per frame (splitting on the zstd frame magic bytes). Only re-read when mtime/size changes (throttled to ≥1.2s). Idempotent per `(turn, step)` map.
@@ -169,6 +171,7 @@ orca plugin test .
 - `src/metrics.mjs` — Claude tracker and pill formatting/color rules.
 - `src/agent-trackers.mjs` — Codex, Antigravity, Kimi, Grok trackers and live stream rate sampler.
 - `src/extra-trackers.mjs` — DSH (multi-frame zstd), Gemini CLI trackers, and generic summary builder.
+- `src/more-trackers.mjs` — OpenCode (built-in `node:sqlite` read-only) and pi/OMP JSONL trackers.
 
 ## License
 

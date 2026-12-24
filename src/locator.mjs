@@ -14,7 +14,7 @@ export function pickWindowWorkspaceKey(windowListResult) {
 }
 
 const SUPPORTED_AGENTS = new Set(['claude', 'codex', 'antigravity', 'kimi', 'grok']);
-export const PRECISE_AGENTS = new Set(['claude', 'codex', 'antigravity', 'kimi', 'grok', 'dsh', 'gemini']);
+export const PRECISE_AGENTS = new Set(['claude', 'codex', 'antigravity', 'kimi', 'grok', 'dsh', 'gemini', 'opencode', 'opencode2', 'opencode-go', 'omp', 'pi']);
 
 export function isSupportedAgent(agent) {
   // All chat tabs (agent-session) are supported at least via the generic fallback layer.

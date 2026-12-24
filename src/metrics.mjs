@@ -272,7 +272,7 @@ function shortModel(model) {
   return String(model).split('/').pop().replace(/^claude-/, '').replace(/-flash$/, '-fl');
 }
 
-const AGENT_TAG = { claude: 'Claude', codex: 'Codex', antigravity: 'AGY', kimi: 'Kimi', grok: 'Grok', dsh: 'DSH', gemini: 'Gemini' };
+const AGENT_TAG = { claude: 'Claude', codex: 'Codex', antigravity: 'AGY', kimi: 'Kimi', grok: 'Grok', dsh: 'DSH', gemini: 'Gemini', opencode: 'OpenCode', opencode2: 'OpenCode', 'opencode-go': 'OpenCode', omp: 'OMP', pi: 'pi' };
 
 function fmtSpeedVal(v) {
   if (v === null || v === undefined || !Number.isFinite(v)) return '--';

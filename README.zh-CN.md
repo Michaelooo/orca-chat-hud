@@ -26,13 +26,13 @@
 在 Orca 里打开 **Settings → Plugins → Add plugin → From a Git URL…**，粘贴：
 
 ```text
-https://github.com/Michaelooo/orca-chat-hud
+https://github.com/Michaelooo/orca-chat-hud#v1.1.0
 ```
 
 或用 Orca CLI：
 
 ```bash
-orca plugin install https://github.com/Michaelooo/orca-chat-hud
+orca plugin install https://github.com/Michaelooo/orca-chat-hud#v1.1.0
 ```
 
 首次弹出权限确认（不申请任何数据类 capability），确认后即生效。
@@ -90,13 +90,13 @@ orca plugin dev load /绝对路径/orca-chat-hud
 
 ## 支持范围与维护边界（请先读）
 
-**只有下方精适配表中的 7 个工具属于正式承诺支持的范围。** 对于其他 Orca 聊天标签，本插件仅提供尽力而为的通用估算兜底（基于 Orca 流式文本速度估算和 turn 首字时间，自动隐藏缓存胶囊），属于附带便利而非全量维护承诺。欢迎大家提 Issue 或 PR 申请新增精确适配，但是否纳入由维护者精力决定，不保证全部支持。
+**只有下方精适配表中的 9 个工具家族（12 个 Orca agent key）属于正式承诺支持的范围。** 对于其他 Orca 聊天标签，本插件仅提供尽力而为的通用估算兜底（基于 Orca 流式文本速度估算和 turn 首字时间，自动隐藏缓存胶囊），属于附带便利而非全量维护承诺。欢迎大家提 Issue 或 PR 申请新增精确适配，但是否纳入由维护者精力决定，不保证全部支持。
 
 ## 三、支持的工具（两层架构）
 
 **严格只看当前聚焦聊天标签**（当前聚焦 Orca 窗口 → 当前工作区 → 快照 `activeTabId`），切标签约 1 秒内自动跟上；切到终端、文件、浏览器等非聊天标签时自动隐藏胶囊（除非你手动锁定过会话），绝不回退显示同工作区其他会话的数据。
 
-### 精适配层（7 家，读本地精确 token 日志）
+### 精适配层（9 个工具家族 / 12 个 key，读本地精确 token 日志）
 
 | Agent（Orca 内 key） | 本地日志来源 | TPS 计算口径 | 缓存命中率公式 |
 |---|---|---|---|
@@ -107,6 +107,8 @@ orca plugin dev load /绝对路径/orca-chat-hud
 | Grok Build (`grok`) | `~/.grok/sessions/*/<id>/updates.jsonl` | `turn_completed` 纯 `apiDurationMs`（排除工具） | `cachedReadTokens / inputTokens` |
 | DSH / DeepSeek Harness (`dsh`) | `~/.dsh/sessions/**/session.v*.jsonl[.zstd]`（支持 `DSH_HOME`、`DSH_SESSIONS_DIR`） | `step/start` 到 `assistant/message`（排除 step 间工具） | `cacheRead / (inputTokens+cacheRead+cacheWrite)` |
 | Gemini CLI (`gemini`) | `~/.gemini/tmp/*/chats/session-*.{json,jsonl}`（按内部 `sessionId` 建索引） | 相邻消息时间差（过滤 >3 分钟异常） | `cached / input`（输出含 `thoughts`） |
+| OpenCode (`opencode`、`opencode2`、`opencode-go`) | OpenCode SQLite 库（`~/.local/share/opencode/opencode*.db` 或 `$XDG_DATA_HOME/opencode`），用 Node 内置 `node:sqlite` 只读按 `session_id` 精确查询 | 单条消息 `time.created` 到 `time.completed` | `cache.read / (input+cache.read+cache.write)`（输出含 `reasoning`） |
+| pi / OMP (`omp`、`pi`) | `~/.omp/agent/sessions/**/*.jsonl` 与 `~/.pi/agent/sessions/**/*.jsonl` | `message.timestamp`（调用开始）到落盘时间戳 | `cacheRead / (input+cacheRead+cacheWrite)` |
 
 细节说明：
 - **DSH 多帧 zstd**：用 Node 内置 `zlib` 按帧头切分多帧解压，无需装第三方库；仅文件大小/修改时间变化时重读（间隔 ≥1.2s），按 `(turn, step)` 幂等去重。
