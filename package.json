@@ -1,0 +1,36 @@
+{
+  "name": "orca-chat-hud",
+  "version": "1.0.0",
+  "description": "Zero-hook, zero-permission status-bar HUD for Orca chats: TTFT, live & exact tok/s, and prompt cache metrics. Supports Claude Code, Codex, Antigravity, Kimi Code, Grok Build, DSH, Gemini CLI plus a generic fallback.",
+  "author": "Michaelooo",
+  "homepage": "https://github.com/Michaelooo/orca-chat-hud",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Michaelooo/orca-chat-hud.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Michaelooo/orca-chat-hud/issues"
+  },
+  "keywords": [
+    "orca",
+    "orca-plugin",
+    "statusbar",
+    "hud",
+    "ttft",
+    "tps",
+    "prompt-cache",
+    "claude-code",
+    "codex",
+    "token-speed"
+  ],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "orca plugin validate ."
+  },
+  "license": "MIT"
+}

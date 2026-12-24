@@ -1,0 +1,74 @@
+{
+  "manifestVersion": 2,
+  "id": "chat-hud",
+  "name": "Chat HUD",
+  "version": "1.0.0",
+  "description": "Zero-hook status-bar HUD for Orca chats: TTFT, live & exact tok/s, and cache metrics. Precise adapters for Claude, Codex, Antigravity, Kimi Code, Grok Build, DSH, Gemini CLI + generic fallback.",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "pluginApi": 1,
+  "execution": "trusted-worker",
+  "main": "src/worker.mjs",
+  "capabilities": [],
+  "contributes": {
+    "statusBarItems": [
+      {
+        "id": "ttft",
+        "text": "TTFT --",
+        "icon": "activity",
+        "tone": "neutral",
+        "alignment": "left",
+        "tooltip": "Chat HUD",
+        "command": "cycle-mode"
+      },
+      {
+        "id": "tps",
+        "text": "-- tok/s",
+        "icon": "zap",
+        "tone": "neutral",
+        "alignment": "left",
+        "tooltip": "Chat HUD",
+        "command": "cycle-speed"
+      },
+      {
+        "id": "cache",
+        "text": "cache --",
+        "icon": "database",
+        "tone": "neutral",
+        "alignment": "left",
+        "tooltip": "Chat HUD",
+        "command": "cycle-cache"
+      }
+    ],
+    "commands": [
+      {
+        "id": "cycle-mode",
+        "title": "Chat HUD: Cycle display mode / 切换显示模式",
+        "when": "global"
+      },
+      {
+        "id": "cycle-speed",
+        "title": "Chat HUD: Cycle idle speed metric / 切换空闲速度口径",
+        "when": "global"
+      },
+      {
+        "id": "cycle-cache",
+        "title": "Chat HUD: Cycle cache view / 切换缓存指标",
+        "when": "global"
+      },
+      {
+        "id": "cycle-target",
+        "title": "Chat HUD: Cycle session lock / 手动锁定或跟随会话",
+        "when": "global"
+      },
+      {
+        "id": "refresh",
+        "title": "Chat HUD: Refresh and show values / 立即刷新并回显",
+        "when": "global"
+      }
+    ]
+  },
+  "repository": "https://github.com/Michaelooo/orca-chat-hud"
+}
