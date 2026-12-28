@@ -188,6 +188,7 @@ export function createOpenCodeSource(providerSessionId, agentTag = 'opencode', h
 // Token rule: usage.input is fresh uncached; output includes reasoningTokens;
 // cacheRead/cacheWrite separate (totalTokens == input+output+cacheRead+cacheWrite).
 // Timing: message.timestamp (call start, epoch ms) -> entry.timestamp (flush time ISO).
+// Provider id: Orca reports either the session id or the absolute path of the session JSONL file.
 // ---------------------------------------------------------------------------
 
 export class PiLikeTracker {
@@ -255,6 +256,16 @@ function piLikeRoots(agentKey, homeDir = os.homedir()) {
 
 function findPiLikeSessionFile(providerId, agentKey, homeDir = os.homedir()) {
   if (!providerId) return null;
+  // Orca reports pi/OMP provider session ids as the absolute path of the session JSONL file,
+  // so use it directly when it points at an existing file.
+  if (path.isAbsolute(providerId)) {
+    try {
+      if (fs.statSync(providerId).isFile()) return providerId;
+    } catch {
+      // Path is gone (moved home, pruned session); fall back to matching by file name.
+    }
+  }
+  const id = path.isAbsolute(providerId) ? path.basename(providerId, '.jsonl') : providerId;
   for (const root of piLikeRoots(agentKey, homeDir)) {
     if (!fs.existsSync(root)) continue;
     let dirs = [];
@@ -274,7 +285,7 @@ function findPiLikeSessionFile(providerId, agentKey, homeDir = os.homedir()) {
       }
       for (const f of files) {
         const bn = path.basename(f, '.jsonl');
-        if (bn === providerId || bn.endsWith(`_${providerId}`) || bn.includes(providerId)) return f;
+        if (bn === id || bn.endsWith(`_${id}`) || bn.includes(id)) return f;
       }
     }
   }

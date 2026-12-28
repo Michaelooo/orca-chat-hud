@@ -107,3 +107,65 @@ test('Real local E2E: OMP session JSONL source via HudEngine produces valid pill
   }
   t.skip('No OMP session matched by uuid filename');
 });
+
+test('createPiLikeSource resolves provider session ids reported as absolute JSONL paths', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-hud-pi-source-'));
+  try {
+    const dir = path.join(home, '.pi', 'agent', 'sessions', '--repo--');
+    fs.mkdirSync(dir, { recursive: true });
+    const name = '2026-12-26T09-15-41-328Z_01a2b1a2-6b8f-7182-a94a-accbe574cf9a.jsonl';
+    const file = path.join(dir, name);
+    fs.writeFileSync(file, JSON.stringify({ type: 'session', version: 3, id: '01a2b1a2-6b8f-7182-a94a-accbe574cf9a' }) + '\n');
+
+    // Orca reports providerSession.id as the absolute session file path for pi tabs.
+    assert.equal(createPiLikeSource(file, 'pi', home)?.jsonlPath, file);
+
+    // A stale absolute path still resolves through the file-name scan.
+    assert.equal(createPiLikeSource(path.join(path.sep, 'gone', name), 'pi', home)?.jsonlPath, file);
+
+    // Bare session ids keep working.
+    assert.equal(createPiLikeSource('01a2b1a2-6b8f-7182-a94a-accbe574cf9a', 'pi', home)?.jsonlPath, file);
+  } finally {
+    fs.rmSync(home, { recursive: true, force: true });
+  }
+});
+
+test('HudEngine produces precise pills when the pi provider session id is an absolute path', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'chat-hud-pi-engine-'));
+  try {
+    const file = path.join(dir, '2026-12-26T09-15-41-328Z_01a2b1a2-6b8f-7182-a94a-accbe574cf9a.jsonl');
+    const endIso = '2026-12-26T09:17:17.754Z';
+    const startMs = 1798276627131;
+    fs.writeFileSync(file, [
+      JSON.stringify({ type: 'session', version: 3, id: '01a2b1a2-6b8f-7182-a94a-accbe574cf9a', timestamp: '2026-12-26T09:15:41.328Z' }),
+      JSON.stringify({
+        type: 'message',
+        id: 'm1',
+        timestamp: endIso,
+        message: {
+          role: 'assistant',
+          model: 'test-model',
+          timestamp: startMs,
+          usage: { input: 1815, output: 1346, cacheRead: 40576, cacheWrite: 0, totalTokens: 43737 },
+        },
+      }),
+    ].join('\n') + '\n');
+
+    const engine = new HudEngine({ sessionPage: async () => null, sessionMeta: async () => ({ model: null, effort: null }) });
+    const res = await engine.computeForTarget(
+      { orcaSessionId: 'orca-session', agent: 'pi', title: 'pi path E2E', state: 'done' },
+      { pageRes: { providerSession: { key: 'session_id', id: file }, page: { working: false, items: [] } } },
+    );
+
+    assert.equal(res.reason, 'ok');
+    const durMs = Date.parse(endIso) - startMs;
+    assert.equal(res.summary.latest.out, 1346);
+    assert.equal(res.summary.latest.durMs, durMs);
+    assert.ok(Math.abs(res.summary.latest.tps - 1346 / (durMs / 1000)) < 1e-9);
+    assert.ok(Math.abs(res.summary.latest.hit - 40576 / (1815 + 40576)) < 1e-9);
+    assert.deepEqual(res.patches.map((p) => p.id), ['ttft', 'tps', 'cache']);
+    assert.ok(res.patches.every((p) => p.visible));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
